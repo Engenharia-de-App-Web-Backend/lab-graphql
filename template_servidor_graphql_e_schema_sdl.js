@@ -1,15 +1,4 @@
 /**
- * ============================================================================
- * TEMPLATE BASE — BFF GRAPHQL (servico-pedidos)
- * Disciplina: Engenharia de Aplicações Web Backend
- * ============================================================================
- *
- * Este arquivo consolida o ponto de partida executável para o laboratório:
- *   1. Schema SDL (pode ser extraído para src/graphql/schema.graphql)
- *   2. Serviço de Pedidos em Memória (pode ser extraído para src/services/OrderService.js)
- *   3. Fábrica de DataLoader (Etapa 2 — mitigação do problema N+1)
- *   4. Resolvers Finos (pode ser extraído para src/graphql/resolvers.js)
- *   5. Servidor Express + Apollo Server 4 + Depth Limit
  *
  * Dependências esperadas no package.json do servico-pedidos:
  *   npm install express cors @apollo/server graphql
