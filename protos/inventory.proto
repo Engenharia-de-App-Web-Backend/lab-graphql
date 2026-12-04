@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package inventory;
+
+service InventoryService {
+  // 1. Unary RPC — Verificação unitária de estoque
+  rpc CheckStock (StockRequest) returns (StockResponse);
+
+  // 2. Server Streaming — Atualizações contínuas por categoria
+  rpc StreamProductUpdates (CategoryRequest) returns (stream ProductUpdate);
+
+  // 3. Client Streaming — Atualização de estoque em lote
+  rpc UpdateStockBatch (stream StockUpdateItem) returns (BatchUpdateResponse);
+
+  // 4. Bidirectional Streaming — Processamento de pedidos em tempo real
+  rpc ProcessLiveOrders (stream LiveOrderRequest) returns (stream LiveOrderResponse);
+
+  // 5. Unary RPC em lote — Suporte ao DataLoader do BFF GraphQL (mitigação de N+1)
+  rpc CheckStockBatch (BatchStockRequest) returns (BatchStockResponse);
+}
+
+message StockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message StockResponse {
+  string product_id = 1;
+  bool available = 2;
+  int32 stock_quantity = 3;
+  string message = 4;
+}
+
+message CategoryRequest {
+  string category = 1;
+}
+
+message ProductUpdate {
+  string product_id = 1;
+  string category = 2;
+  int32 stock_quantity = 3;
+  string timestamp = 4;
+}
+
+message StockUpdateItem {
+  string product_id = 1;
+  int32 quantity_delta = 2;
+}
+
+message BatchUpdateResponse {
+  int32 total_processed = 1;
+  string message = 2;
+}
+
+message LiveOrderRequest {
+  string order_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+}
+
+message LiveOrderResponse {
+  string order_id = 1;
+  string status = 2;
+  string message = 3;
+}
+
+message BatchStockRequest {
+  repeated string product_ids = 1;
+}
+
+message BatchStockResponse {
+  repeated StockResponse items = 1;
+}

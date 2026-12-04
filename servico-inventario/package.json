@@ -1,0 +1,13 @@
+{
+  "name": "servico-inventario",
+  "version": "1.0.0",
+  "description": "Microsserviço de Inventário gRPC",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.12.2",
+    "@grpc/proto-loader": "^0.7.13"
+  }
+}

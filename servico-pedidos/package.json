@@ -1,0 +1,20 @@
+{
+  "name": "servico-pedidos",
+  "version": "1.0.0",
+  "description": "Serviço de Pedidos com API REST e BFF GraphQL sobre gRPC",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "generate:batch": "node scripts/generate-batch.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.0",
+    "@grpc/grpc-js": "^1.12.2",
+    "@grpc/proto-loader": "^0.7.13",
+    "dataloader": "^2.2.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "graphql": "^16.9.0",
+    "graphql-depth-limit": "^1.1.0"
+  }
+}

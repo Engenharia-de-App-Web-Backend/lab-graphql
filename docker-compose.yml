@@ -1,0 +1,29 @@
+services:
+  servico-inventario:
+    build:
+      context: .
+      dockerfile: servico-inventario/Dockerfile
+    container_name: servico-inventario
+    ports:
+      - "50051:50051"
+    networks:
+      - grpc-net
+
+  servico-pedidos:
+    build:
+      context: .
+      dockerfile: servico-pedidos/Dockerfile
+    container_name: servico-pedidos
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - INVENTORY_SERVICE_URL=servico-inventario:50051
+    depends_on:
+      - servico-inventario
+    networks:
+      - grpc-net
+
+networks:
+  grpc-net:
+    driver: bridge
